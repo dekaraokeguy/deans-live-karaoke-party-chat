@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Karaoke Control Panel</title>
+<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+<style>
+body{background:#111;color:white;font-family:Arial;margin:0;padding:20px;}
+.section{background:#1d1d1d;margin-bottom:15px;border-radius:10px;overflow:hidden;}
+.section h3{margin:0;padding:12px;background:#8a2be2;cursor:pointer;}
+.sectionContent{display:none;padding:15px;}
+button{padding:8px 14px;margin:5px;border:none;border-radius:6px;background:#8a2be2;color:white;cursor:pointer;}
+button:active{
+  transform:scale(0.95);
+  filter:brightness(1.4);
+}
+button.active{
+  background:#00cfff !important;
+  box-shadow:0 0 10px #00cfff;
+}
+input,select{padding:6px;margin:5px;}
+</style>
+</head>
+<body>
+
+<h2>🎛 Karaoke Show Controls</h2>
+
+<div class="section"><h3 onclick="toggle(this)">💬 Chat Controls</h3>
+<div class="sectionContent"><button onclick="clearChat()">Clear Chat</button></div></div>
+
+<div class="section"><h3 onclick="toggle(this)">🎤 Singer Spotlight</h3>
+<div class="sectionContent">
+<input id="singerName" placeholder="Singer Name">
+<button onclick="spotlightSinger()">Show</button>
+<input id="spotTime" type="number" value="15">
+<button onclick="spotlightTimed()">Timed</button>
+<button onclick="clearSpotlight()">Clear</button>
+</div></div>
+
+<div class="section"><h3 onclick="toggle(this)">📌 Pinned Message</h3>
+<div class="sectionContent">
+<input id="pinText" placeholder="Pinned Message">
+<button onclick="pinMessage()">Pin</button>
+<button onclick="clearPin()">Clear</button>
+</div></div>
+
+<div class="section"><h3 onclick="toggle(this)">📐 Overlay Position</h3>
+<div class="sectionContent">
+<label>Spotlight X</label><input type="range" min="0" max="1500" id="spotX">
+<label>Spotlight Y</label><input type="range" min="0" max="900" id="spotY">
+<label>Pin X</label><input type="range" min="0" max="1500" id="pinX">
+<label>Pin Y</label><input type="range" min="0" max="900" id="pinY">
+<br><button onclick="updateLayout()">Apply Layout</button>
+</div></div>
+
+<div class="section">
+<h3 onclick="toggle(this)">🎥 Performance Controls</h3>
+<div class="sectionContent">
+
+<button onclick="toggleDownload(this,true)">Enable Downloads</button>
+<button onclick="toggleDownload(this,false)">Disable Downloads</button>
+
+<button onclick="toggleBrowse(this,true)">Enable Browse</button>
+<button onclick="toggleBrowse(this,false)">Disable Browse</button>
+
+</div>
+</div>
+
+<div class="section"><h3 onclick="toggle(this)">🎨 Overlay Style</h3>
+<div class="sectionContent">
+<label>Pin Background</label>
+<input type="color" id="pinBg" value="#000000">
+
+<label>Spotlight Background</label>
+<input type="color" id="spotlightBg" value="#000000">
+
+<label>Pin Background Opacity</label>
+<input type="range" min="0" max="1" step="0.05" value="0.5" id="pinBgOpacity">
+
+<label>Spotlight Background Opacity</label>
+<input type="range" min="0" max="1" step="0.05" value="0.5" id="spotlightBgOpacity">
+
+<label>Pin Text Color</label>
+<input type="color" id="pinColor" value="#ffffff">
+
+<label>Spotlight Text Color</label>
+<input type="color" id="spotlightColor" value="#ffffff">
+
+<label>Overlay Opacity (Overlay Page)</label>
+<input type="range" min="0.2" max="1" step="0.05" value="0.75" id="overlayOpacity">
+
+<label>Overlay Font</label>
+<input type="range" min="14" max="50" value="18" id="overlayFontSize">
+
+<label>Chat Font</label>
+<input type="range" min="14" max="50" value="18" id="chatFontSize">
+
+<label>Font Color</label>
+<input type="color" id="fontColor" value="#ffffff">
+
+<label>Bubble Radius</label>
+<input type="range" min="5" max="60" value="20" id="bubbleRadius">
+
+<label>Width</label>
+<input type="range" min="20" max="100" value="35" id="width">
+
+<label>Opacity</label>
+<input type="range" min="0.3" max="1" step="0.05" value="0.75" id="opacity">
+
+<label>Overlay Image</label>
+<input type="range" min="80" max="400" value="180" id="overlayImageSize">
+
+<label>Chat Image</label>
+<input type="range" min="80" max="400" value="180" id="chatImageSize">
+
+<br><button onclick="sendSettings()">Apply Style</button>
+
+</div></div>
+
+<script>
+const socket = io(window.location.origin, {
+  transports: ["websocket", "polling"]
+});
+
+/* 🔥 LIVE SLIDERS */
+window.addEventListener("DOMContentLoaded", () => {
+// 🔥 LIVE POSITION SLIDERS (INSTANT MOVE WITHOUT BUTTON)
+["spotX","spotY","pinX","pinY"].forEach(id=>{
+  const el = document.getElementById(id);
+  if(!el) return;
+
+  el.addEventListener("input", ()=>{
+    socket.emit("overlay layout",{
+      spotlightX: Number(document.getElementById("spotX").value),
+      spotlightY: Number(document.getElementById("spotY").value),
+      pinX: Number(document.getElementById("pinX").value),
+      pinY: Number(document.getElementById("pinY").value)
+    });
+  });
+});
+
+  const ids = [
+  "overlayFontSize",
+  "chatFontSize",
+  "fontColor",
+  "bubbleRadius",
+  "width",
+  "opacity",
+  "overlayImageSize",
+  "chatImageSize",
+  "overlayOpacity",
+  "pinBgOpacity",
+  "spotlightBgOpacity",
+  "pinBg",
+  "spotlightBg",
+  "pinColor",
+  "spotlightColor"
+];
+
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if(!el) return;
+
+    el.addEventListener("input", sendSettings);
+    el.addEventListener("change", sendSettings);
+  });
+
+});
+
+/* UI TOGGLES */
+function toggle(el){
+  const c = el.nextElementSibling;
+  c.style.display = c.style.display === "block" ? "none" : "block";
+}
+
+/* ✅ FIXED BUTTONS */
+function toggleDownload(btn, state){
+  document.querySelectorAll('[onclick^="toggleDownload"]').forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+
+  socket.emit("performance access update", {
+    allowDownload: state
+  });
+}
+
+function toggleBrowse(btn, state){
+  document.querySelectorAll('[onclick^="toggleBrowse"]').forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+
+  socket.emit("performance access update", {
+    allowBrowse: state
+  });
+}
+
+/* BUTTONS */
+function clearChat(){socket.emit("clear chat");}
+
+function spotlightSinger(){
+  socket.emit("spotlight singer", document.getElementById("singerName").value);
+}
+
+function spotlightTimed(){
+  const name = document.getElementById("singerName").value.trim();
+  const time = parseInt(document.getElementById("spotTime").value);
+
+  if(!name){
+    alert("Enter singer name");
+    return;
+  }
+
+  socket.emit("spotlight timed",{
+    name:name,
+    time: isNaN(time) ? 10 : time
+  });
+}
+
+function clearSpotlight(){socket.emit("clear spotlight");}
+
+function pinMessage(){
+  const msg = document.getElementById("pinText").value.trim();
+
+  if(!msg){
+    alert("Enter message to pin");
+    return;
+  }
+
+  socket.emit("pin message", msg);
+}
+
+function clearPin(){socket.emit("clear pin");}
+
+/* ✅ FIXED LAYOUT */
+function updateLayout(){
+
+  // 🔥 PREVENT MULTIPLE EVENT BINDING LOOP (SAFE FIX)
+  if(updateLayout._bound) return;
+  updateLayout._bound = true;
+
+  socket.emit("overlay layout",{
+    spotlightX: Number(document.getElementById("spotX").value),
+    spotlightY: Number(document.getElementById("spotY").value),
+    pinX: Number(document.getElementById("pinX").value),
+    pinY: Number(document.getElementById("pinY").value)
+  });
+}
+function hexToRGBA(hex, opacity){
+  const r = parseInt(hex.substring(1,3),16);
+  const g = parseInt(hex.substring(3,5),16);
+  const b = parseInt(hex.substring(5,7),16);
+  return `rgba(${r},${g},${b},${opacity})`;
+}
+
+/* SETTINGS */
+function sendSettings(){
+  socket.emit("settings update",{
+    fontColor: fontColor.value,
+    pinBg: hexToRGBA(pinBg.value, pinBgOpacity.value),
+    spotlightBg: hexToRGBA(spotlightBg.value, spotlightBgOpacity.value),
+
+    pinColor: pinColor.value,
+    spotlightColor: spotlightColor.value,
+    overlayOpacity: Number(overlayOpacity.value),
+
+    overlayFontSize: Number(overlayFontSize.value),
+    chatFontSize: Number(chatFontSize.value),
+
+    overlayImageSize: Number(overlayImageSize.value),
+    chatImageSize: Number(chatImageSize.value),
+
+    bubbleRadius: Number(bubbleRadius.value),
+    width: Number(width.value),
+    opacity: Number(opacity.value),
+
+    avatarSize: 40,
+    overlayAvatarSize: 40
+  });
+}
+</script>
+</body>
+</html>

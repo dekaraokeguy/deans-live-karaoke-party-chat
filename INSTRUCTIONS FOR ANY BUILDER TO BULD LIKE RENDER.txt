@@ -1,0 +1,2147 @@
+I WANT TO DEPLOY THIS BUILD TO RENDER PLEASE HELP ME FIX IT FOR RENDER DEPLOYMENT Directory of C:\Users\calde\Desktop\DEAN'S LIVE KARAOKE PARTY CHAT APR 13 BOOM GOOD NOW TO REFINE LIVE CHAT DOWNLOAD WORKING
+
+04/13/2026  11:16 PM    <DIR>          .
+04/13/2026  11:51 PM    <DIR>          ..
+04/07/2026  12:18 AM            37,841 INSTRUCTIONS.txt
+04/13/2026  11:16 PM    <DIR>          node_modules
+04/07/2026  01:35 AM            47,009 package-lock.json
+04/07/2026  01:35 AM               444 package.json
+04/13/2026  11:16 PM    <DIR>          public
+04/12/2026  11:37 PM            10,666 server.js
+               4 File(s)         95,960 bytes
+               4 Dir(s)  69,275,017,216 bytes free      Directory of C:\Users\calde\Desktop\DEAN'S LIVE KARAOKE PARTY CHAT APR 13 BOOM GOOD NOW TO REFINE LIVE CHAT DOWNLOAD WORKING\public
+
+04/13/2026  11:16 PM    <DIR>          .
+04/13/2026  11:16 PM    <DIR>          ..
+04/06/2026  07:04 PM                97 .env
+04/13/2026  11:48 PM            42,064 chat.html
+03/30/2026  12:14 PM             8,417 control.html
+06/10/2023  02:49 PM           479,849 logo.png
+03/30/2026  11:41 AM            11,063 overlay.html
+04/13/2026  11:59 PM    <DIR>          performances
+04/13/2026  11:16 PM    <DIR>          stickers
+04/12/2026  11:46 PM    <DIR>          uploads
+04/12/2026  10:35 PM    <DIR>          videos
+               5 File(s)        541,490 bytes
+               6 Dir(s)  69,275,320,320 bytes free FIND THIS
+✅ ADD UNDER THIS LINE
+✅ EXACT POSITION
+✅ NO UI CHANGE
+✅ NO REFACTOR
+ STEP BY STEP LIKE A BEGINNER I HAVE A RENDER ACCOUNT AND WOULD LIKE THE NAME OF MY RENDER URL TO BE dean's-live-karaoke-party-chat please also guide me to have cloudinary to be the means for the video support i.e. upload/download etc. i want that i can switch to ngrok as usual if necessary MY CHAT.HTML:  <!DOCTYPE html> 
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Dean De Karaoke Guy Show</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="icon" href="/logo.png">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+/* 🔥 MAIN BACKGROUND (RESTORED + ENHANCED) */
+html,body{
+  height:100%;
+  font-family:Arial;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(0,200,255,0.25), transparent 40%),
+    radial-gradient(circle at 80% 30%, rgba(0,200,255,0.18), transparent 40%),
+    radial-gradient(circle at 50% 80%, rgba(0,150,255,0.15), transparent 50%),
+    linear-gradient(180deg, #020617 0%, #061a2b 40%, #020617 100%);
+}
+
+/* 🔥 LOGIN SCREEN */
+#login{
+  flex:1;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  text-align:center;
+}
+
+/* 🔥 LOGIN CARD GLOW */
+.loginCard{
+  background:rgba(15,27,76,0.75);
+  padding:25px 20px;
+  border-radius:20px;
+  width:100%;
+  max-width:400px;
+
+  backdrop-filter: blur(12px);
+
+  box-shadow:
+    0 0 25px rgba(0,200,255,0.25),
+    0 10px 25px rgba(0,0,0,0.6);
+}
+
+html { font-size: clamp(14px, 1.2vw, 14px); }
+
+.app {
+  width:100%;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+
+input, textarea, button { font-size: 16px; }
+
+/* 🔥 MIC ICON GLOW */
+.micIcon{
+  width:60px;
+  height:60px;
+  background:linear-gradient(135deg,#00cfff,#0066ff);
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:28px;
+  margin:0 auto 15px;
+
+  box-shadow:0 0 15px rgba(0,200,255,0.6);
+}
+
+/* 🔥 LOGO GLOW */
+.loginLogo{
+  width:100%;
+  max-width:280px;
+  margin:0 auto 15px auto;
+  display:block;
+  animation: glowPulse 2s infinite ease-in-out;
+}
+
+@keyframes glowPulse{
+  0%{filter: drop-shadow(0 0 5px #00cfff);}
+  50%{filter: drop-shadow(0 0 20px #00cfff);}
+  100%{filter: drop-shadow(0 0 5px #00cfff);}
+}
+
+#login h2{
+  font-size:20px;
+  margin-bottom:5px;
+  color:#ffffff;
+}
+#login p{
+  color:#cccccc; /* 🔥 light grey for readability */
+  margin-bottom:15px;
+}
+
+/* 🔥 INPUT */
+#login input{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:25px;
+  margin-bottom:15px;
+  font-size:16px;
+
+  background:rgba(255,255,255,0.1);
+  color:#fff;
+}
+
+/* 🔥 BUTTON */
+#login button{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:25px;
+
+  background:linear-gradient(135deg,#00cfff,#0066ff);
+  color:#fff;
+  font-weight:bold;
+  font-size:16px;
+
+  box-shadow:0 0 12px rgba(0,200,255,0.5);
+}
+
+/* 🔥 HEADER */
+.header{
+  padding:12px;
+  background:linear-gradient(90deg,#020617,#061a2b);
+  color:white;
+  text-align:center;
+  font-weight:bold;
+
+  position:fixed; /* 🔥 HARD LOCK */
+  top:0;
+  left:0;
+  width:100%;
+
+  z-index:100000; /* 🔥 ABOVE EVERYTHING */
+
+  padding-top: calc(12px + env(safe-area-inset-top)); /* 🔥 iPhone fix */
+
+  box-shadow:0 2px 10px rgba(0,0,0,0.5);
+}
+
+/* 🔴 HIDE HEADER ON LOGIN SCREEN */
+/* 🔥 HIDE HEADER BY DEFAULT */
+.header{
+  display:none;
+}
+#chatContainer{
+  display:none;
+  flex-direction:column;
+  height:100vh;
+}
+
+/* 🔥 CHAT AREA */
+#messages{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+
+  overflow-y:auto;
+  overflow-x:hidden;
+
+  padding:12px;
+  gap:10px;
+
+  margin-top:60px; /* 🔥 ADD THIS */
+
+  padding-bottom:160px;
+}
+
+/* 🔥 MESSAGE BASE */
+.message{
+  max-width:82%;
+  padding:10px 14px;
+  border-radius:18px;
+  display:inline-block;
+  word-wrap:break-word;
+  font-size:15px;
+  color:white;
+
+  backdrop-filter: blur(8px);
+  box-shadow:0 2px 12px rgba(0,0,0,0.4);
+}
+
+/* 🔥 ADD RIGHT HERE */
+.message img{
+  max-width:100%;
+  width:auto;
+  height:auto;
+  border-radius:12px;
+  margin-top:6px;
+  display:block;
+}
+
+/* KEEP YOUR COLOR SYSTEM EXACTLY */
+.user1{background:linear-gradient(135deg,#ff416c,#ff4b2b);}
+.user2{background:linear-gradient(135deg,#ff9a00,#ff6a00);}
+.user3{background:linear-gradient(135deg,#f7971e,#ffd200);}
+.user4{background:linear-gradient(135deg,#00c6ff,#0072ff);}
+.user5{background:linear-gradient(135deg,#00f260,#0575e6);}
+.user6{background:linear-gradient(135deg,#43e97b,#38f9d7);}
+.user7{background:linear-gradient(135deg,#fa709a,#fee140);}
+.user8{background:linear-gradient(135deg,#30cfd0,#330867);}
+
+.self{
+  align-self:flex-end;
+  filter:brightness(1.2);
+}
+
+/* 🔥 PANELS */
+#emojiPanel{
+  display:none; /* ✅ MUST BE ONLY ONE display */
+
+  position:fixed;
+  bottom:70px;
+  left:0;
+  width:100%;
+  z-index:9999;
+
+  padding:10px;
+  background:#1b0033;
+
+  max-height:160px;
+  overflow-y:auto;
+
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+
+  transition:0.2s;
+}
+#emojiPanel span:active{
+  transform:scale(1.2);
+}
+#emojiPanel span{
+  font-size:32px;  /* 🔥 BIGGER */
+  padding:6px;     /* 🔥 easier tap */
+  cursor:pointer;
+  display:inline-block;
+}
+#emojiPanel{
+  transition:0.2s;
+}
+#emojiPanel{
+  position:fixed;
+  bottom:70px;
+  left:0;
+  width:100%;
+  z-index:9999;
+}
+#stickerPanel{
+  display:none;
+  padding:8px;
+  background:#1b0033;
+
+  max-height:180px;
+  overflow-y:scroll; /* 🔥 FORCE SCROLLBAR ALWAYS */
+
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:6px;
+}
+#stickerPanel{
+  display:none;
+  padding:8px;
+  background:#1b0033;
+
+  max-height:180px;
+  overflow-y:scroll;
+
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:6px;
+}
+
+/* ========================= */
+/* 🔥 ADD RIGHT BELOW HERE 🔥 */
+/* ========================= */
+
+#stickerScrollControls{
+  position:absolute;
+  right:0px; /* 🔥 tighter to edge */
+  top:0;
+  bottom:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  z-index:10000;
+  pointer-events:none;
+}
+
+/* BIGGER + BRIGHTER */
+#scrollUp, #scrollDown{
+  pointer-events:auto;
+  background:rgba(0,0,0,0.85);
+
+  color:#00ffcc; /* 🔥 NEON GREEN */
+
+  font-size:20px;
+  padding:6px 8px;
+  border-radius:8px;
+  text-align:center;
+  cursor:pointer;
+  user-select:none;
+
+  box-shadow:
+    0 0 10px #00ffcc,
+    0 0 20px rgba(0,255,204,0.7);
+}
+
+/* ========================= */
+/* 🔥 CONTINUE YOUR SCRIPT 🔥 */
+/* ========================= */
+/* 🔥 VISIBLE SCROLLBAR (DESKTOP + ANDROID) */
+#stickerPanel::-webkit-scrollbar{
+  width:12px; /* 🔥 THICKER */
+}
+
+#stickerPanel::-webkit-scrollbar-track{
+  background:#050010; /* darker contrast */
+  border-radius:10px;
+}
+
+#stickerPanel::-webkit-scrollbar-thumb{
+  background:#FFD700; /* 🔥 YELLOW */
+  border-radius:10px;
+  border:2px solid #1b0033; /* 🔥 pulls it closer visually */
+}
+/* 🔥 FORCE MOBILE SCROLLBAR VISIBILITY */
+@media screen and (max-width:480px){
+  #stickerPanel{
+    max-height:220px; /* 🔥 MORE SPACE */
+    padding:8px 2px 8px 8px; /* 🔥 LESS RIGHT SPACE */
+}
+}
+
+/* 🔥 FIREFOX SUPPORT */
+#stickerPanel{
+  scrollbar-width:thin;
+  scrollbar-color:#00cfff #0a001a;
+}
+#menuDropdown{
+  display:none;
+}
+/* make stickers look like grid items */
+#stickerPanel img{
+  width:70px;
+  border-radius:8px;
+  cursor:pointer;
+}
+#performanceList{
+  position:fixed;
+  bottom:70px; /* sits above input bar */
+  left:10px;
+  right:10px;
+  z-index:9999;
+}
+/* 🔥 SCROLLBAR STYLE FOR PERFORMANCE LIST (DESKTOP + MOBILE) */
+#performanceList::-webkit-scrollbar{
+  width:12px; /* thicker */
+}
+
+#performanceList::-webkit-scrollbar-track{
+  background:#050010; /* darker contrast */
+  border-radius:10px;
+}
+
+#performanceList::-webkit-scrollbar-thumb{
+  background:#FFD700; /* gold / neon */
+  border-radius:10px;
+  border:2px solid #1b0033;
+  box-shadow: 0 0 8px #FFD700, 0 0 16px rgba(255,215,0,0.5);
+  transition: all 0.2s ease-in-out;
+}
+
+#performanceList::-webkit-scrollbar-thumb:hover {
+  box-shadow: 0 0 12px #FFD700, 0 0 24px rgba(255,215,0,0.7);
+  background: #FFE066;
+}
+
+/* 🔥 FORCE MOBILE SCROLLBAR VISIBILITY */
+@media screen and (max-width:480px){
+  #performanceList{
+    max-height:300px; /* matches your JS maxHeight */
+    padding-right:6px; /* matches JS padding */
+  }
+}
+
+/* 🔥 FIREFOX SUPPORT */
+#performanceList{
+  scrollbar-width:thin;
+  scrollbar-color:#FFD700 #050010;
+}
+/* 🔥 INPUT BAR */
+.inputBar{
+  display:none; /* ✅ HIDE ON LOGIN */ /* ✅ ADD THIS */
+  align-items:center;
+  padding:8px;
+  gap:8px;
+
+  background:linear-gradient(90deg,#020617,#061a2b);
+
+  position:fixed; /* 🔥 CHANGE */
+  bottom:0;
+  left:0;
+  width:100%;
+
+  z-index:9999;
+
+  padding-bottom: calc(8px + env(safe-area-inset-bottom)); /* 🔥 iPhone fix */
+
+  box-shadow:0 -2px 10px rgba(0,0,0,0.6);
+}
+/* ========================= */
+/* 🔥 RIGHT SIDE CONTROLS (TIKTOK STYLE) */
+/* ========================= */
+
+.rightControls{
+  position:fixed;
+  right:10px;
+  top:50%;
+transform:translateY(-50%);
+bottom:auto;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  z-index:9999;
+}
+
+/* 🔥 TEXTURED BUTTON (LIKE YOUR IMAGE) */
+.controlBtn{
+  width:52px;
+  height:52px;
+  border-radius:16px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  font-size:22px;
+  cursor:pointer;
+
+  background:
+    linear-gradient(145deg, rgba(255,255,255,0.15), rgba(0,0,0,0.5));
+
+  backdrop-filter: blur(10px);
+
+  box-shadow:
+    inset 0 0 12px rgba(255,255,255,0.15),
+    0 4px 15px rgba(0,0,0,0.7),
+    0 0 12px rgba(0,200,255,0.25);
+
+  transition: all 0.2s ease;
+}
+
+.controlBtn:active{
+  transform:scale(0.85);
+  background:rgba(0,200,255,0.3);
+  box-shadow:0 0 20px #00cfff;
+}
+
+/* 🔥 COLORS PER BUTTON */
+.btn-camera{ color:#00e5ff; }
+.btn-attach{ color:#ffd700; }
+.btn-emoji{ color:#ffcc00; }
+.btn-sticker{ color:#ff66cc; }
+/* 🔥 TEXTAREA */
+textarea{
+  flex:1;
+  border-radius:25px;
+  border:none;
+  padding:12px 16px;
+  font-size:16px;
+  height:50px;
+  resize:none;
+
+  background:rgba(255,255,255,0.1);
+  color:#fff;
+}
+
+/* ICONS */
+.iconBtn{font-size:24px;color:#00cfff;cursor:pointer;}
+.sendBtn{font-size:24px;font-weight:bold;color:#00ffcc;}
+#menuDropdown div:hover{
+  background:rgba(255,255,255,0.08);
+  border-radius:10px;
+}
+#menuDropdown{
+  color:#ffffff;
+}
+
+#menuDropdown div{
+  color:#ffffff;
+}
+
+/* MEDIA */
+@media screen and (max-width:480px){
+  #stickerPanel{
+    max-height:220px;
+    padding-right:0px; /* 🔥 REMOVE SPACE so arrows sit closer */
+  }
+
+  #stickerScrollControls{
+  position:absolute;
+  right:0px;
+  top:0;
+  bottom:60px; /* 🔥 THIS FIXES YOUR ISSUE */
+
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+
+  z-index:10000;
+  pointer-events:none;
+}
+
+  .message img{
+    max-width:100%;
+    height:auto;
+    max-height:60vh;
+  }
+}
+@media screen and (min-width:481px){
+  .message img{max-height:400px;}
+}
+
+/* 🔥 FIX PREVIEW IMAGE SIZE */
+#preview img{
+  max-width:100%;
+  max-height:150px;
+  border-radius:12px;
+  display:block;
+  margin:auto;
+}
+/* 🔥 TYPING INDICATOR (WHATSAPP STYLE) */
+#typingIndicator{
+  position:fixed;
+  bottom:80px;
+  left:12px;
+  color:#ccc;
+  font-size:14px;
+  z-index:9999;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+
+/* animated dots */
+.typingDots{
+  display:inline-flex;
+  gap:4px;
+}
+
+.typingDots span{
+  width:6px;
+  height:6px;
+  background:#00cfff;
+  border-radius:50%;
+  animation: typingBounce 1.4s infinite ease-in-out;
+}
+
+.typingDots span:nth-child(2){
+  animation-delay:0.2s;
+}
+.typingDots span:nth-child(3){
+  animation-delay:0.4s;
+}
+
+@keyframes typingBounce{
+  0%, 80%, 100% { transform:scale(0); opacity:0.3; }
+  40% { transform:scale(1); opacity:1; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+  <div id="login">
+    <div class="loginCard">
+      <img src="/logo.png" class="loginLogo">
+      <div class="micIcon">🎤</div>
+      <h2>Welcome to Karaoke Live!</h2>
+      <p>Pick a nickname to join the chat</p>
+      <input id="nameInput" placeholder="Enter nickname">
+      <button id="joinBtn">Join Chat 🎤</button>
+    </div>
+  </div>
+
+  <div id="chatContainer">
+
+<!-- ✅ ONLY KEEP THIS HEADER -->
+<div class="header">
+  🎤 Dean's Live Karaoke Party Chat
+<span id="logoutBtn" style="
+  float:right;
+  cursor:pointer;
+  font-size:14px;
+  margin-right:10px;
+  display:none;
+">
+  🚪 Logout
+</span>
+
+  <!-- 🍔 MENU BUTTON -->
+  <span id="menuBtn" title="Performance Menu (Download & Browse)" style="
+  display:none;
+  float:left;
+  cursor:pointer;
+  font-size:16px;
+  margin-left:10px;
+  align-items:center;
+  gap:6px;
+">
+  ☰ <span style="font-size:14px;opacity:0.9;">Download | Browse</span>
+</span>
+</div>
+
+    <div id="messages">
+  
+</div>
+
+    <div id="typingIndicator"></div>
+    <div id="preview"></div>
+    <div id="emojiPanel"></div>
+    <div style="position:relative;">
+  <div id="stickerPanel"></div>
+
+  <!-- 🔥 SCROLL ARROWS -->
+  <div id="stickerScrollControls">
+    <div id="scrollUp">⬆</div>
+    <div id="scrollDown">⬇</div>
+  </div>
+</div>
+    <div id="quickReactions" style="display:none;">
+      <span onclick="sendReaction('👍')">👍</span>
+      <span onclick="sendReaction('❤️')">❤️</span>
+      <span onclick="sendReaction('😂')">😂</span>
+      <span onclick="sendReaction('🔥')">🔥</span>
+      <span onclick="sendReaction('👏')">👏</span>
+    </div>
+
+<div id="menuDropdown" style="
+display:none;
+position:absolute;
+top:50px;
+left:10px;
+background:#140026;
+border-radius:14px;
+padding:12px;
+box-shadow:0 0 20px rgba(0,0,0,0.7);
+z-index:99999;
+min-width:220px;
+
+opacity:0;
+transform:translateY(-10px);
+transition:0.2s;
+">
+
+<div onclick="downloadLastPerformance()" style="
+padding:14px;
+cursor:pointer;
+border-bottom:1px solid #333;
+font-size:15px;
+display:flex;
+align-items:center;
+gap:10px;
+width:100%;
+">
+⬇ Download Performance
+</div>
+
+<div id="browsePerformancesBtn" style="
+padding:14px;
+cursor:pointer;
+font-size:15px;
+display:flex;
+align-items:center;
+gap:10px;
+width:100%;
+">
+📂 Browse Performances
+</div>
+
+</div>
+
+
+<!-- ✅ MOVE PERFORMANCE LIST HERE -->
+<div id="performanceList" style="
+display:none;
+background:#000;
+color:#fff;
+padding:10px;
+max-height:200px;
+overflow:auto;
+margin-bottom:10px;
+border-radius:10px;
+"></div>
+<!-- 🔥 RIGHT SIDE CONTROLS -->
+<div class="rightControls">
+
+  <div class="controlBtn btn-camera" onclick="openCamera()" title="Camera">
+    📷
+  </div>
+
+  <div class="controlBtn btn-attach" onclick="openFile()" title="Attach">
+    📎
+  </div>
+
+  <div class="controlBtn btn-emoji" onclick="toggleEmoji()" title="Emoji">
+    😀
+  </div>
+
+  <div class="controlBtn btn-sticker" onclick="toggleStickers()" title="Stickers">
+    🧩
+  </div>
+
+</div>
+</div> <!-- chatContainer -->
+<script>
+// =========================
+// 🔥 PERFORMANCE LIST HANDLER
+// =========================
+
+// ✅ ADD UNDER THIS LINE
+
+
+async function showPerformanceList() {
+  const res = await fetch('/list-performances');
+  const files = await res.json();
+
+  const list = document.getElementById("performanceList");
+  list.innerHTML = "";
+const closeBtn = document.createElement("div");
+closeBtn.innerHTML = "✖ Close";
+closeBtn.style.color = "#fff";
+closeBtn.style.cursor = "pointer";
+closeBtn.style.marginBottom = "8px";
+closeBtn.onclick = () => {
+  list.style.display = "none";
+};
+list.appendChild(closeBtn);
+  list.style.display = "grid";
+  list.style.gridTemplateColumns = "repeat(auto-fill, minmax(130px, 1fr))";
+  list.style.gap = "10px";
+
+  files.forEach(f => {
+    const div = document.createElement("div");
+    div.style.background = "#111";
+    div.style.padding = "6px";
+    div.style.borderRadius = "10px";
+    div.style.textAlign = "center";
+    div.style.cursor = "pointer";
+
+    const ext = f.name.split('.').pop().toLowerCase();
+
+    if (ext === "mp4" || ext === "mkv") {
+
+      const img = document.createElement("img");
+      img.src = f.thumbnail || "/default-thumb.jpg";
+      img.style.width = "100%";
+img.style.height = "90px";
+img.style.objectFit = "cover";
+      img.style.borderRadius = "8px";
+
+      const vid = document.createElement("video");
+vid.style.transition = "opacity 0.3s ease";
+img.style.transition = "opacity 0.3s ease";
+      vid.src = f.path;
+      vid.muted = true;
+      vid.style.width = "100%";
+vid.style.height = "90px";
+vid.style.objectFit = "cover";
+      vid.style.borderRadius = "8px";
+      vid.style.display = "none";
+
+           
+
+      div.appendChild(img);
+      div.appendChild(vid);
+const duration = document.createElement("div");
+duration.innerHTML = "0:00";
+duration.style.position = "absolute";
+duration.style.bottom = "5px";
+duration.style.right = "5px";
+duration.style.background = "rgba(0,0,0,0.7)";
+duration.style.color = "#fff";
+duration.style.fontSize = "10px";
+duration.style.padding = "2px 4px";
+duration.style.borderRadius = "3px";
+duration.style.pointerEvents = "none";
+div.appendChild(duration);
+
+// auto get duration
+vid.onloadedmetadata = () => {
+  const mins = Math.floor(vid.duration / 60);
+  const secs = Math.floor(vid.duration % 60).toString().padStart(2,"0");
+  duration.innerHTML = `${mins}:${secs}`;
+};
+// ▶ PLAY ICON
+const playIcon = document.createElement("div");
+playIcon.innerHTML = "▶";
+playIcon.style.position = "absolute";
+playIcon.style.top = "50%";
+playIcon.style.left = "50%";
+playIcon.style.transform = "translate(-50%, -50%)";
+playIcon.style.fontSize = "30px";
+playIcon.style.color = "white";
+playIcon.style.pointerEvents = "none";
+
+div.style.position = "relative";
+div.appendChild(playIcon);
+
+// 🔥 HOVER ZOOM
+div.onmouseenter = () => {
+  img.style.display = "none";
+  vid.style.display = "block";
+  vid.play().catch(()=>{});
+  div.style.transform = "scale(1.05)";
+};
+
+div.onmouseleave = () => {
+  vid.pause();
+  vid.currentTime = 0;
+  vid.style.display = "none";
+  img.style.display = "block";
+  div.style.transform = "scale(1)";
+};
+
+    } else {
+  const img = document.createElement("img");
+  img.src = f.path;
+  img.style.width = "100%";
+  img.style.height = "90px";
+  img.style.objectFit = "cover";
+  img.style.borderRadius = "8px";
+  div.appendChild(img);
+}
+
+    const name = document.createElement("div");
+    name.textContent = f.name;
+    name.style.fontSize = "11px";
+name.style.whiteSpace = "nowrap";
+name.style.overflow = "hidden";
+name.style.textOverflow = "ellipsis";
+    name.style.marginTop = "8px";
+
+    div.appendChild(name);
+    div.onclick = () => openVideoViewer(f);
+
+list.appendChild(div);
+  });
+}
+  
+</script>
+
+
+<div class="inputBar">
+  <textarea id="text" placeholder="Type a message"></textarea>
+  <span class="iconBtn sendBtn" onclick="sendMessage()">➤</span>
+</div>
+  </div>
+
+  <input type="file" id="fileInput" accept="image/*" style="display:none">
+  <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none">
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+"use strict";
+window.addEventListener("DOMContentLoaded", () => {
+// 🔥 HARD RESET IMAGE VIEWER ON LOAD
+const viewer = document.getElementById("imgViewer");
+const viewerImg = document.getElementById("imgViewerImg");
+
+if(viewer){
+  viewer.style.display = "none";
+  viewer.style.opacity = "0";
+}
+const videoViewer = document.getElementById("videoViewer"); 
+const videoPlayer = document.getElementById("videoPlayer");
+const videoBackBtn = document.getElementById("videoBackBtn");
+const videoCloseBtn = document.getElementById("videoCloseBtn");
+const videoDownloadBtn = document.getElementById("videoDownloadBtn");
+const videoFullscreenBtn = document.getElementById("videoFullscreenBtn");
+// 🔥 YOUTUBE-LIKE CONTROLS FIX
+videoPlayer.addEventListener("click", () => {
+  if (videoPlayer.paused) {
+    videoPlayer.play().catch(()=>{});
+  } else {
+    videoPlayer.pause();
+  }
+});
+
+
+// 🔥 DOUBLE TAP SEEK (MOBILE LIKE YOUTUBE)
+let lastTap = 0;
+
+videoPlayer.addEventListener("touchend", (e) => {
+  const now = new Date().getTime();
+  const diff = now - lastTap;
+
+  if (diff < 300 && diff > 0) {
+    const x = e.changedTouches[0].clientX;
+    const width = window.innerWidth;
+
+    if (x < width / 2) {
+      videoPlayer.currentTime -= 10; // ⏪
+    } else {
+      videoPlayer.currentTime += 10; // ⏩
+    }
+  }
+
+  lastTap = now;
+});
+
+// 🔥 AUTO HIDE CONTROLS (CLEAN LOOK)
+let controlsTimeout;
+
+function showControls(){
+  videoPlayer.setAttribute("controls","controls");
+
+  clearTimeout(controlsTimeout);
+  controlsTimeout = setTimeout(()=>{
+    videoPlayer.setAttribute("controls","controls");
+  },2000);
+}
+
+videoPlayer.addEventListener("mousemove", showControls);
+videoPlayer.addEventListener("touchstart", showControls);
+
+// 🔥 START WITH CLEAN UI
+
+
+
+if(videoBackBtn){
+  videoBackBtn.onclick = () => {
+    closeVideoViewer();
+    showPerformanceList();
+  };
+}
+
+if(videoCloseBtn){
+  videoCloseBtn.onclick = closeVideoViewer;
+}
+
+if(videoDownloadBtn){
+  videoDownloadBtn.onclick = () => {
+    if(!currentVideo) return;
+    const a = document.createElement("a");
+    a.href = "/video/" + currentVideo.name;
+    a.download = currentVideo.name;
+    a.click();
+  };
+}
+if(videoFullscreenBtn){
+  videoFullscreenBtn.onclick = () => {
+    if(videoPlayer.requestFullscreen){
+      videoPlayer.requestFullscreen();
+    } else if(videoPlayer.webkitRequestFullscreen){
+      videoPlayer.webkitRequestFullscreen();
+    }
+  };
+}
+
+
+if(viewerImg){
+  viewerImg.src = "";
+}
+  const imgViewer = document.getElementById("imgViewer");
+  const imgViewerImg = document.getElementById("imgViewerImg");
+
+  if(!imgViewer || !imgViewerImg) return;
+
+  // OPEN
+  document.addEventListener("click", function(e){
+    if(e.target.tagName === "IMG" && e.target.classList.contains("msgImg")){
+      imgViewer.style.display = "flex";
+// 🔥 ENSURE IMAGE FULLY VISIBLE
+imgViewer.scrollTop = 0;
+setTimeout(()=>{
+  imgViewer.style.opacity = "1";
+  imgViewer.style.transform = "translateY(0)";
+},10);
+imgViewerImg.src = e.target.src;
+    }
+  });
+
+  // CLOSE
+  imgViewer.addEventListener("click", ()=>{
+    imgViewer.style.opacity = "0";
+imgViewer.style.transform = "translateY(-10px)";
+setTimeout(()=>{
+  imgViewer.style.display = "none";
+  imgViewerImg.src = "";
+},250);
+  });
+
+});
+let currentVideo = null;
+
+function openVideoViewer(file){
+  const videoViewer = document.getElementById("videoViewer");
+  const videoPlayer = document.getElementById("videoPlayer");
+videoPlayer.setAttribute("controls","controls");
+videoPlayer.controls = true;
+
+  currentVideo = file;
+
+  videoViewer.style.display = "flex";
+  videoPlayer.src = "/video/" + file.name;
+  videoPlayer.play().catch(()=>{});
+
+  document.getElementById("performanceList").style.display = "none";
+}
+
+function closeVideoViewer(){
+  const videoViewer = document.getElementById("videoViewer");
+  const videoPlayer = document.getElementById("videoPlayer");
+
+  videoPlayer.pause();
+  videoPlayer.currentTime = 0;
+  videoPlayer.src = "";
+  videoViewer.style.display = "none";
+}
+const socket = io(window.location.origin, {
+  transports: ["websocket","polling"],
+
+  reconnection: true,
+  reconnectionAttempts: Infinity,
+
+  reconnectionDelay: 1000,
+  reconnectionDelayMax: 5000,
+  timeout: 20000
+});
+// 🔥 AUTO RECONNECT UI FIX
+socket.on("connect",()=>{
+  socket.emit("request settings");
+});
+
+socket.on("reconnect",()=>{
+  socket.emit("request settings");
+});
+let lastPerformanceCount = 0;
+let performanceAccess = {
+  allowDownload: true,
+  allowBrowse: true
+};
+
+// DOM elements
+const nameInput = document.getElementById("nameInput");
+const login = document.getElementById("login");
+const chatContainer = document.getElementById("chatContainer");
+const messages = document.getElementById("messages");
+const preview = document.getElementById("preview");
+const text = document.getElementById("text");
+const fileInput = document.getElementById("fileInput");
+const cameraInput = document.getElementById("cameraInput");
+const typingIndicator = document.getElementById("typingIndicator");
+const joinBtn = document.getElementById("joinBtn");
+const emojiPanel = document.getElementById("emojiPanel");
+const stickerPanel = document.getElementById("stickerPanel");
+const menuBtn = document.getElementById("menuBtn");
+// 🔴 BADGE
+let menuBadge = document.createElement("span");
+menuBadge.innerText = " 🔴";
+menuBadge.style.display = "none";
+if(menuBtn){
+  menuBtn.appendChild(menuBadge);
+}
+const menuDropdown = document.getElementById("menuDropdown");
+const browsePerformancesBtn = document.getElementById("browsePerformancesBtn");
+
+// TOGGLE MENU
+menuBtn.onclick = (e) => {
+  if(getComputedStyle(chatContainer).display !== "flex") return; // 🔥 BLOCK on login screen
+
+  e.stopPropagation();
+closeVideoViewer();
+
+
+  if(menuDropdown.style.display === "block"){
+    menuDropdown.style.opacity = "0";
+    menuDropdown.style.transform = "translateY(-10px)";
+    setTimeout(()=> menuDropdown.style.display = "none", 200);
+  } else {
+    menuDropdown.style.display = "block";
+    setTimeout(()=>{
+      menuDropdown.style.opacity = "1";
+      menuDropdown.style.transform = "translateY(0)";
+    },10);
+
+    menuBadge.style.display = "none";
+  }
+};
+
+// PREVENT CLICK INSIDE MENU FROM CLOSING
+menuDropdown.onclick = (e) => {
+  e.stopPropagation();
+};
+if(browsePerformancesBtn){
+  browsePerformancesBtn.onclick = async (e) => {
+    e.stopPropagation(); // keep menu behavior
+
+    const list = document.getElementById("performanceList");
+
+    if (list.style.display === "grid") {
+  list.style.display = "none";
+  closeVideoViewer(); // 🔥 also reset video
+  return;
+} else {
+      await showPerformanceList();
+    }
+  };
+}
+document.addEventListener("click", (e) => {
+  if(!menuDropdown.contains(e.target) && !menuBtn.contains(e.target)){
+  menuDropdown.style.opacity = "0";
+    menuDropdown.style.transform = "translateY(-10px)";
+    setTimeout(()=> menuDropdown.style.display = "none", 200);
+  }
+});
+function openPanel(panel){
+  panel.style.display = "flex";   // ✅ FIX (was block before)
+  panel.scrollTop = 0;
+}
+function scrollToBottom(){
+  requestAnimationFrame(()=>{
+    messages.scrollTop = messages.scrollHeight;
+
+    // 🔥 EXTRA FORCE FOR MOBILE IMAGE LOAD
+    setTimeout(()=>{
+      messages.scrollTop = messages.scrollHeight;
+    },100);
+  });
+}
+// 🔥 LOAD EMOJIS
+const emojis = ["😀","😂","😍","🔥","👏","🎤","💯","🥳","❤️","👍"];
+
+emojiPanel.innerHTML = emojis.map(e=>`<span onclick="insertEmoji('${e}')">${e}</span>`).join("");
+
+function insertEmoji(e){
+  // ✅ send instantly like sticker
+  socket.emit("chat message",{
+    name:userName,
+    message:e,
+    image:null,
+    color:userColors[userName] || null
+  });
+
+  // ✅ close panel after select
+  emojiPanel.style.display = "none";
+}
+let userName = "";
+let uploadedImageUrl = null;
+let typingTimer = null;
+const userColors = {};
+const colorClasses = [
+  "linear-gradient(135deg,#ff416c,#ff4b2b)",
+  "linear-gradient(135deg,#ff9a00,#ff6a00)",
+  "linear-gradient(135deg,#f7971e,#ffd200)",
+  "linear-gradient(135deg,#00c6ff,#0072ff)",
+  "linear-gradient(135deg,#00f260,#0575e6)",
+  "linear-gradient(135deg,#43e97b,#38f9d7)",
+  "linear-gradient(135deg,#fa709a,#fee140)",
+  "linear-gradient(135deg,#30cfd0,#330867)"
+];
+// =========================
+// 🔥 USER COLOR HANDLING
+// =========================
+function getUserColor(name) {
+    if (!userColors[name]) {
+        const hue = Math.floor(Math.random() * 360);
+        userColors[name] = `hsla(${hue}, 70%, 60%, 0.85)`;
+    }
+    return userColors[name];
+}
+
+// =========================
+// 🔥 START CHAT FUNCTION
+// =========================
+
+
+// ✅ Hook up the join button
+joinBtn.onclick = startChat;
+let overlaySettings = {
+  avatarSize: 40,
+  fontSize:18,
+  chatFontSize:18,
+  bubbleRadius:20,
+  opacity:0.75,
+  fontColor:"#ffffff"
+};
+/* 🔥 LIVE SETTINGS LISTENER (CRITICAL FIX) */
+socket.on("settings update",(s)=>{
+console.log("SETTINGS RECEIVED:", s);
+
+  overlaySettings = {...overlaySettings, ...s};
+
+  // ✅ APPLY CHAT WIDTH
+  messages.style.width = s.width + "%";
+  messages.style.maxWidth = s.width + "%";
+
+  // ✅ APPLY CHAT OPACITY (BACKGROUND FEEL)
+  messages.style.opacity = s.opacity;
+
+  // ✅ APPLY FONT COLOR
+  messages.style.color = s.fontColor;
+
+  // ✅ UPDATE ALL EXISTING MESSAGES
+  document.querySelectorAll(".message").forEach(msg=>{
+    msg.style.fontSize = s.chatFontSize + "px";
+    msg.style.borderRadius = s.bubbleRadius + "px";
+    msg.style.color = s.fontColor;
+
+    // ✅ IMAGE SIZE LIVE
+    const img = msg.querySelector("img");
+    if(img){
+      img.style.maxWidth = s.chatImageSize + "px";
+    }
+  });
+
+});
+// 🔥 SOCKET LISTENER FOR PERFORMANCE ACCESS
+/* ========================= */
+/* 🔥 PERFORMANCE LIST FIXES 🔥 */
+/* ========================= */
+
+
+// 🔥 CLOSE PERFORMANCE LIST WHEN MENU CLICKED AGAIN
+
+socket.on("performance access",(data)=>{
+  performanceAccess = data;
+});
+
+// -------------------
+// OTHER FUNCTIONS (SIGN-IN, CHAT, EMOJI, STICKERS, UPLOAD, MESSAGES)
+// -------------------
+
+function startChat(){
+// 🔥 FORCE CLOSE IMAGE VIEWER (MOBILE FIX)
+const imgViewer = document.getElementById("imgViewer");
+const imgViewerImg = document.getElementById("imgViewerImg");
+
+if(imgViewer){
+  imgViewer.style.display = "none";
+  imgViewer.style.opacity = "0";
+  imgViewer.style.transform = "translateY(-10px)";
+}
+if(imgViewerImg){
+  imgViewerImg.src = "";
+}
+  nameInput.blur(); // ✅ forces input to register value
+  userName = nameInput.value.trim();
+
+  if(!userName){
+    alert("Enter name");
+    return;
+  }
+
+  login.style.display="none";
+  chatContainer.style.display="flex";
+
+  document.querySelector(".header").style.display = "block";
+  menuBtn.style.display = "flex";
+  document.querySelector(".inputBar").style.display = "flex";
+
+  document.getElementById("logoutBtn").style.display = "block";
+
+  emojiPanel.style.display = "none";
+  stickerPanel.style.display = "none";
+
+  socket.emit("join", userName);
+/* 🔥 APPLY INITIAL SETTINGS */
+messages.style.width = overlaySettings.width + "%";
+messages.style.maxWidth = overlaySettings.width + "%";
+messages.style.opacity = overlaySettings.opacity;
+// 🔥 FORCE CHAT TO BOTTOM ON JOIN (MOBILE FIX)
+setTimeout(() => {
+  messages.scrollTop = messages.scrollHeight;
+}, 50);
+
+setTimeout(() => {
+  messages.scrollTop = messages.scrollHeight;
+}, 300);
+
+setTimeout(() => {
+  messages.scrollTop = messages.scrollHeight;
+}, 800);
+}
+
+  // ✅ ALSO allow ENTER key to start chat (mobile fix)
+nameInput.addEventListener("keypress", function(e){
+  if(e.key === "Enter"){
+    startChat();
+  }
+});
+function logout(){
+
+  // 🔥 CLEAR IMAGE VIEWER BEFORE RELOAD
+  const imgViewer = document.getElementById("imgViewer");
+  const imgViewerImg = document.getElementById("imgViewerImg");
+
+  if(imgViewer){
+    imgViewer.style.display = "none";
+    imgViewer.style.opacity = "0";
+  }
+
+  if(imgViewerImg){
+    imgViewerImg.src = "";
+  }
+
+  location.reload();
+}
+document.getElementById("logoutBtn").onclick = logout;
+function openFile(){ fileInput.click(); }
+function openCamera(){ cameraInput.click(); }
+fileInput.addEventListener("change", handleFileUpload);
+cameraInput.addEventListener("change", handleFileUpload);
+
+async function handleFileUpload(e){
+  const file=e.target.files[0];
+  if(!file) return;
+  preview.style.display="block";
+  preview.innerHTML=`<img src="${URL.createObjectURL(file)}">`;
+  const fd=new FormData();
+  fd.append("image",file);
+  const res=await fetch("/upload",{method:"POST",body:fd});
+  const data=await res.json();
+  uploadedImageUrl=data.imageUrl;
+}
+
+function toggleEmoji(){
+
+  if(emojiPanel.style.display === "flex"){
+    emojiPanel.style.display = "none";
+    return;
+  }
+
+  // close stickers
+  stickerPanel.style.display = "none";
+
+  // open emoji
+  emojiPanel.style.display = "flex";
+  emojiPanel.scrollTop = 0;
+}
+
+function toggleStickers(){
+
+  if(stickerPanel.style.display === "flex"){
+    stickerPanel.style.display = "none";
+    return;
+  }
+
+  // close emoji
+  emojiPanel.style.display = "none";
+
+  // open stickers
+  stickerPanel.style.display = "flex";
+  stickerPanel.scrollTop = 0;
+}
+// 🔥 LOAD STICKERS FROM SERVER
+async function loadStickers(){
+  try{
+    const res = await fetch("/stickers");
+    const files = await res.json();
+
+    stickerPanel.innerHTML = "";
+
+    files.forEach(file=>{
+  const img = document.createElement("img");
+  img.src = "/stickers/" + file;
+
+  img.onclick = ()=>{
+    socket.emit("chat message",{
+      name:userName,
+      message:"",
+      image:"/stickers/" + file,
+      color:userColors[userName] || null
+    });
+
+    // ✅ close after click
+    stickerPanel.style.display = "none";
+  };
+
+  stickerPanel.appendChild(img); // ⭐ THIS LINE WAS MISSING
+});
+
+  }catch(e){
+    console.log("Sticker load error");
+  }
+}
+
+// LOAD ON START
+loadStickers();
+// 🔥 STICKER SCROLL BUTTONS
+const stickerPanelEl = document.getElementById("stickerPanel");
+const scrollUpBtn = document.getElementById("scrollUp");
+const scrollDownBtn = document.getElementById("scrollDown");
+
+if(scrollUpBtn && scrollDownBtn){
+  scrollUpBtn.onclick = () => {
+    stickerPanelEl.scrollBy({ top: -120, behavior: "smooth" });
+  };
+
+  scrollDownBtn.onclick = () => {
+    stickerPanelEl.scrollBy({ top: 120, behavior: "smooth" });
+  };
+}
+function sendReaction(e){ socket.emit("reaction",e); }
+
+function sendMessage(){
+  const msg=text.value.trim();
+  if(!msg && !uploadedImageUrl) return;
+  socket.emit("chat message",{
+    name:userName,
+    message:msg,
+    image:uploadedImageUrl,
+    color:userColors[userName] || null
+  });
+  text.value="";
+  document.getElementById("quickReactions").style.display="none";
+  uploadedImageUrl=null;
+  preview.style.display="none";
+preview.innerHTML = "";
+  socket.emit("stop typing");
+  typingIndicator.innerHTML = "";
+}
+
+text.addEventListener("input",()=>{
+  socket.emit("typing",userName);
+  document.getElementById("quickReactions").style.display="block";
+  clearTimeout(typingTimer);
+  typingTimer=setTimeout(()=>{
+    socket.emit("stop typing");
+    document.getElementById("quickReactions").style.display="none";
+  },1200);
+});
+
+// -------------------
+// PERFORMANCE DOWNLOAD / BROWSE
+// -------------------
+
+async function downloadLastPerformance(){
+  if(!performanceAccess.allowDownload){
+    alert("Downloads disabled");
+    return;
+  }
+  try{
+    const res = await fetch("/list-performances");
+    const files = await res.json();
+    if(!files.length){ alert("No performances available yet"); return; }
+    const latest = files[0];
+    const a=document.createElement("a");
+    a.href=latest.path;
+    a.download=latest.name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }catch(e){ alert("Download failed"); }
+}
+
+// -------------------
+// ADDITIONAL SOCKET HANDLERS, MESSAGES, SETTINGS UPDATE
+// -------------------
+
+// (Leave all your existing chat message, overlay, pin, spotlight logic here)
+// 🔥 SHOW CHAT MESSAGES (FIX)
+function addMessageToChat(d){
+
+  function hashCode(str){
+    let hash=0;
+    for(let i=0;i<str.length;i++){
+      hash=str.charCodeAt(i)+((hash<<5)-hash);
+    }
+    return hash;
+  }
+
+  if(!userColors[d.name]){
+    const index = Math.abs(hashCode(d.name)) % colorClasses.length;
+    userColors[d.name] = colorClasses[index];
+  }
+
+  const msg = document.createElement("div");
+  msg.className = "message";
+/* 🔥 APPLY LIVE SETTINGS TO NEW MESSAGE */
+msg.style.fontSize = (overlaySettings.chatFontSize || 18) + "px";
+msg.style.borderRadius = (overlaySettings.bubbleRadius || 20) + "px";
+msg.style.color = overlaySettings.fontColor || "#ffffff";
+msg.style.background = userColors[d.name];
+msg.style.opacity = overlaySettings.opacity || 0.75;
+  if(d.name === userName){
+    msg.classList.add("self");
+  }
+
+ function formatChatMessage(msg){
+  if(!msg) return "";
+  const onlyEmoji = /^[\p{Emoji}\s]+$/u.test(msg.trim());
+
+  if(onlyEmoji){
+    const count = [...msg.trim()].length;
+
+    if(count === 1){
+      return `<div style="font-size:60px;text-align:center;">${msg}</div>`;
+    }
+  }
+
+  return msg;
+}
+
+msg.innerHTML =
+  `<strong>${d.name}</strong><br>` +
+  formatChatMessage(d.message) +
+  (d.image ? `<img src="${d.image}" class="msgImg">` : "");
+
+  messages.appendChild(msg);
+// 🔥 HARD FORCE SCROLL (FIXES MOBILE + IMAGE ENTRY ISSUE)
+setTimeout(()=>{
+  messages.scrollTop = messages.scrollHeight;
+}, 50);
+
+     
+      // 🔥 MATCH OVERLAY SCROLL BEHAVIOR
+const imgs = msg.querySelectorAll("img");
+
+if(imgs.length){
+  let loaded = 0;
+
+  imgs.forEach(img=>{
+    if(img.complete){
+      loaded++;
+    } else {
+      img.onload = img.onerror = ()=>{
+        loaded++;
+        if(loaded === imgs.length){
+          scrollToBottom();
+        }
+      };
+    }
+  });
+
+  if(loaded === imgs.length){
+    scrollToBottom();
+  }
+
+} else {
+  scrollToBottom();
+}
+// 🔥 SOCKET LISTENERS (FIX)
+}
+socket.on("chat message", addMessageToChat);
+socket.on("clear chat",()=>{
+  messages.innerHTML = "";
+  messages.scrollTop = 0;
+});
+socket.on("message history",(msgs)=>{
+  messages.innerHTML = "";
+  messages.scrollTop = 0;
+
+  msgs.forEach(addMessageToChat);
+// 🔥 FORCE HARD SCROLL AFTER HISTORY LOAD
+setTimeout(() => {
+  messages.scrollTop = messages.scrollHeight;
+}, 50);
+
+setTimeout(() => {
+  messages.scrollTop = messages.scrollHeight;
+}, 300);
+
+  requestAnimationFrame(()=>{
+    messages.scrollTop = messages.scrollHeight;
+  });
+
+});
+
+socket.on("typing users",(users)=>{
+  if(!users.length){
+    typingIndicator.innerHTML = "";
+    return;
+  }
+
+  typingIndicator.innerHTML =
+    users.length === 1
+      ? `<strong>${users[0]}</strong> is typing <span class="typingDots"><span></span><span></span><span></span></span>`
+      : `<strong>${users.length} people</strong> are typing <span class="typingDots"><span></span><span></span><span></span></span>`;
+});
+
+// 🔥 SCROLL FIX
+
+  // 🔥 HARD LOCK BOTTOM (OVERLAY STYLE)
+  
+// 🔥 NOW RECORDING INDICATOR
+let recordingIndicator = document.createElement("div");
+
+recordingIndicator.innerText = "🔴 Recording...";
+recordingIndicator.style.position = "fixed";
+recordingIndicator.style.bottom = "110px";
+recordingIndicator.style.right = "10px";
+recordingIndicator.style.background = "rgba(0,0,0,0.6)";
+recordingIndicator.style.padding = "6px 10px";
+recordingIndicator.style.borderRadius = "10px";
+recordingIndicator.style.fontSize = "12px";
+recordingIndicator.style.display = "none";
+
+document.body.appendChild(recordingIndicator);
+// 🔥 MASTER PERFORMANCE CHECK (GLOW + RECORDING)
+setInterval(async ()=>{
+  try{
+    const res = await fetch("/list-performances");
+    const files = await res.json();
+
+    const downloadBtn = document.querySelector('[onclick="downloadLastPerformance()"]');
+    const browseBtn = document.getElementById("browsePerformancesBtn");
+
+    // ---------------------------
+    // 🔥 NEW FILE DETECTED → GLOW
+    // ---------------------------
+    if(files.length > lastPerformanceCount){
+  if(menuBtn){
+    menuBtn.style.color = "#00ffcc";
+menuBtn.style.textShadow = "0 0 10px #00ffcc";
+menuBadge.style.display = "inline";
+  }
+}
+
+    // ---------------------------
+    // 🔥 RECORDING DETECTION
+    // ---------------------------
+    if(files.length){
+      const latest = files[0];
+      const diff = Date.now() - new Date(latest.time).getTime();
+
+      if(diff < 10000){
+        recordingIndicator.style.display = "block";
+      } else {
+        recordingIndicator.style.display = "none";
+      }
+    }
+
+    // ---------------------------
+    // 🔥 RESET GLOW WHEN USER OPENS LIST
+    // ---------------------------
+    const listBox = document.getElementById("performanceList");
+
+    if(listBox && listBox.style.display === "grid"){
+  if(menuBtn){
+  menuBtn.style.color = "#fff";
+  menuBtn.style.textShadow = "none";
+  menuBadge.style.display = "none";
+}
+}
+
+    // update count LAST
+    lastPerformanceCount = files.length;
+
+  }catch(e){}
+},4000);
+
+
+</script>
+<div id="imgViewer" style="
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.9);
+display:none;
+opacity:0;
+transform:translateY(-10px);
+transition:0.25s;
+justify-content:center;
+align-items:center;
+z-index:99999;
+">
+  <img id="imgViewerImg" style="
+  max-width:95%;
+  max-height:95%;
+  border-radius:12px;
+  ">
+</div>
+<!-- 🎬 VIDEO VIEWER -->
+<div id="videoViewer" style="
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.95);
+display:none;
+flex-direction:column;
+z-index:999999;
+">
+
+<div style="
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:10px;
+background:#000;
+color:#fff;
+">
+
+<span id="videoBackBtn" style="cursor:pointer;">⬅ Back</span>
+
+<span id="videoFullscreenBtn" style="cursor:pointer;">⛶ Full</span>
+
+<span id="videoCloseBtn" style="cursor:pointer;">✖ Close</span>
+
+</div>
+
+<!-- VIDEO -->
+<video id="videoPlayer" playsinline webkit-playsinline style="
+width:100%;
+max-height:70vh;
+background:#000;
+"></video>
+
+
+</div>
+
+</div>
+</body>
+</html>   MY SERVER:require("dotenv").config();
+const express = require("express");
+const http = require("http");
+const { Server } = require("socket.io");
+const multer = require("multer");
+const path = require("path");
+const fs = require("fs");
+const { v4: uuidv4 } = require("uuid");
+/* ✅ MULTER STORAGE - ADD RIGHT HERE */
+const storage = multer.diskStorage({
+  destination: function (req, file, cb) {
+    cb(null, uploadDir); // saves uploads in public/uploads
+  },
+  filename: function (req, file, cb) {
+    const uniqueName = `${Date.now()}-${file.originalname}`;
+    cb(null, uniqueName);
+  }
+});
+/* ✅ VIDEO THUMBNAIL GENERATOR */
+const ffmpeg = require('fluent-ffmpeg');
+
+function getVideoThumbnail(filePath, thumbDir){
+  const thumbName = path.basename(filePath, path.extname(filePath)) + '.jpg';
+  const thumbPath = path.join(thumbDir, thumbName);
+
+  if(!fs.existsSync(thumbPath)){ // only generate if not exists
+    ffmpeg(filePath)
+      .on('end', () => console.log('Thumbnail created:', thumbPath))
+      .on('error', err => console.error('FFMPEG error:', err))
+      .screenshots({
+        count: 1,
+        folder: thumbDir,
+        filename: thumbName,
+        size: '320x?'
+      });
+  }
+  return '/performances/' + thumbName; // return relative URL
+}
+// 🔥 CLOUDINARY
+const cloudinary = require("cloudinary").v2;
+
+const app = express();
+app.use("/video", express.static(path.join(__dirname, "videos")));
+// 🔥 CLOUDINARY CONFIG
+cloudinary.config({
+  cloud_name: "ddhm6vibc",
+  api_key: "939756262926367",
+  api_secret: "WaFLOG_RcxQUjcsaaT_goC9LwTM"
+});
+app.disable("x-powered-by"); // 🔥 SECURITY + SPEED
+const server = http.createServer(app);
+// 🔥 SERVER STABILITY BOOST
+server.keepAliveTimeout = 65000;
+server.headersTimeout = 66000;
+
+const io = new Server(server,{
+  transports:["websocket"], // 🔥 FORCE WEBSOCKET (FASTER)
+  allowEIO3:true, // 🔥 BACKWARD COMPAT
+  perMessageDeflate:{
+    threshold:1024 // 🔥 REDUCE CPU LOAD
+  },
+  cors:{origin:"*"},
+  pingTimeout:60000,
+  pingInterval:25000,
+  maxHttpBufferSize:1e7
+});
+
+/* SETTINGS */
+let overlaySettings={
+  fontSize:18,
+  chatFontSize:18,
+  overlayFontSize:18,
+  fontColor:"#ffffff",
+  pinColor:"#ffffff",
+  spotlightColor:"#ffffff",
+  overlayOpacity:0.75,
+  bubbleRadius:20,
+  width:35,
+  opacity:0.75,
+  imageSize:180,
+  chatImageSize:180,
+  overlayImageSize:180,
+  avatarSize:40,
+  overlayAvatarSize:40,
+spotlightBg:"rgba(0,0,0,0.5)",
+pinBg:"rgba(0,0,0,0.5)",
+};
+
+let messages=[];
+let selfieWallEnabled=false;
+
+/* 🔥 ADMIN CONTROL */
+let performanceAccess = {
+  allowDownload: true,
+  allowBrowse: true
+};
+
+const typingUsers={};
+const userLastMessage={};
+const userLastReaction={};
+
+/* FOLDERS */
+const uploadDir = path.join(__dirname,"public/uploads");
+const stickerDir = path.join(__dirname,"public/stickers");
+const performanceDir = path.join(__dirname,"public/performances");
+
+// 🔥 ADD THESE RIGHT HERE
+let verticalDir = "C:/Users/calde/Desktop/VERTICAL RECORDING";
+let mainDir = "C:/Users/calde/Desktop/OBS RECORDINGS";
+
+/* ✅ SAFE FOLDER CREATION */
+[uploadDir, stickerDir, performanceDir].forEach(dir=>{
+  if(!fs.existsSync(dir)){
+    fs.mkdirSync(dir,{recursive:true});
+  }
+});
+
+/* STATIC */
+app.use(express.static(path.join(__dirname,"public")));
+app.use("/uploads",express.static(uploadDir));
+app.use("/performances",express.static(performanceDir));
+// 🔥 FASTER VIDEO STREAMING (IMPORTANT)
+app.get("/video/:file", (req, res) => {
+  const file = req.params.file;
+
+  const possiblePaths = [
+    path.join(performanceDir, file),
+    path.join(verticalDir, file),
+    path.join(mainDir, file)
+  ];
+
+  let filePath = null;
+
+  for (const p of possiblePaths) {
+    if (fs.existsSync(p)) {
+      filePath = p;
+      break;
+    }
+  }
+
+  if (!filePath) return res.sendStatus(404);
+
+  const stat = fs.statSync(filePath);
+  const fileSize = stat.size;
+  const range = req.headers.range;
+
+  if (range) {
+    const parts = range.replace(/bytes=/, "").split("-");
+    const start = parseInt(parts[0], 10);
+    const end = parts[1] ? parseInt(parts[1], 10) : fileSize - 1;
+
+    const chunkSize = (end - start) + 1;
+    const fileStream = fs.createReadStream(filePath, { start, end });
+
+    res.writeHead(206, {
+      "Content-Range": `bytes ${start}-${end}/${fileSize}`,
+      "Accept-Ranges": "bytes",
+      "Content-Length": chunkSize,
+      "Content-Type": "video/mp4"
+    });
+
+    fileStream.pipe(res);
+
+  } else {
+    res.writeHead(200, {
+      "Content-Length": fileSize,
+      "Content-Type": "video/mp4"
+    });
+
+    fs.createReadStream(filePath).pipe(res);
+  }
+});
+
+/* ROUTES */
+app.get("/",(req,res)=>res.sendFile(path.join(__dirname,"public/chat.html")));
+app.get("/control",(req,res)=>res.sendFile(path.join(__dirname,"public/control.html")));
+app.get("/overlay",(req,res)=>res.sendFile(path.join(__dirname,"public/overlay.html")));
+
+/* STICKERS */
+app.get("/stickers",(req,res)=>{
+  fs.readdir(stickerDir,(err,files)=>{
+    if(err) return res.json([]);
+    res.json(files.filter(f=>/\.(png|jpg|jpeg|gif|webp)$/i.test(f)));
+  });
+});
+
+
+const upload=multer({
+  storage,
+  limits:{fileSize:100*1024*1024} // 🔥 100MB videos
+});
+
+// 🔥 VIDEO UPLOAD (CLOUDINARY)
+app.post("/upload-video", upload.single("video"), async (req,res)=>{
+  if(!req.file) return res.status(400).json({error:"No video"});
+
+  try{
+    const filePath = req.file.path;
+
+    const result = await cloudinary.uploader.upload(filePath,{
+      resource_type: "video",
+      folder: "karaoke_videos"
+    });
+
+    fs.unlink(filePath,()=>{});
+
+    return res.json({
+      videoUrl: result.secure_url,
+      thumbnail: result.secure_url.replace(".mp4",".jpg")
+    });
+
+  }catch(err){
+    console.error("Video upload error:",err);
+    return res.status(500).json({error:"Upload failed"});
+  }
+});
+app.post("/upload",upload.single("image"),async (req,res)=>{
+  if(!req.file) return res.status(400).json({error:"No file"});
+
+  try{
+
+    // 🔥 LOCAL FILE PATH
+    const filePath = req.file.path;
+
+    // 🔥 UPLOAD TO CLOUDINARY
+    const result = await cloudinary.uploader.upload(filePath,{
+      folder:"karaoke_uploads"
+    });
+
+    // 🔥 DELETE LOCAL FILE AFTER UPLOAD (SAVES SPACE)
+    fs.unlink(filePath,()=>{});
+
+    // 🔥 RETURN CDN URL
+    return res.json({imageUrl: result.secure_url});
+
+  }catch(err){
+    console.error("Cloudinary error:",err);
+
+    // 🔥 FALLBACK TO LOCAL (NO BREAK)
+    return res.json({imageUrl:"/uploads/"+req.file.filename});
+  }
+});
+
+/* 🔥 OBS FOLDERS (LOCAL ONLY SAFE CHECK) */
+
+
+/* STATIC SERVE */
+app.use("/vertical", express.static(verticalDir));
+app.use("/main", express.static(mainDir));
+
+/* 🔥 LIST FILES */
+app.get("/list-performances",(req,res)=>{
+  if(!performanceAccess.allowBrowse) return res.json([]);
+
+  try{
+    let files=[];
+
+    const collectFiles = (dir, route)=>{
+      if(fs.existsSync(dir)){
+        return fs.readdirSync(dir)
+          .filter(f=>f.endsWith(".mp4")||f.endsWith(".mkv"))
+          .map(f=>{
+  const fullPath = path.join(dir,f);
+
+  return {
+    name: f,
+    path: "/video/" + f,
+    thumbnail: getVideoThumbnail(fullPath, performanceDir), // 🔥 ADD THIS
+    time: fs.statSync(fullPath).ctime.toISOString()
+  };
+});
+      }
+      return [];
+    };
+
+    files = [
+      ...collectFiles(verticalDir,"/vertical"),
+      ...collectFiles(mainDir,"/main"),
+      ...collectFiles(performanceDir,"/performances")
+    ];
+
+    files.sort((a,b)=>new Date(b.time) - new Date(a.time));
+
+    res.json(files);
+
+  }catch(e){
+    console.error(e);
+    res.json([]);
+  }
+});
+
+/* SOCKET */
+io.on("connection",(socket)=>{
+// 🔥 CONNECTION HEALTH TRACK
+socket.on("error",()=>{});
+socket.on("disconnecting",()=>{});
+
+  socket.emit("message history",messages);
+  socket.emit("settings update",overlaySettings);
+// 🔥 ENSURE CLIENT ALWAYS SYNCED AFTER CONNECT
+setTimeout(()=>{
+  socket.emit("settings update",overlaySettings);
+},100);
+socket.on("request settings",()=>{
+  socket.emit("settings update",overlaySettings);
+});
+  socket.emit("selfie wall",selfieWallEnabled?"on":"off");
+  socket.emit("performance access",performanceAccess);
+
+  socket.on("performance access update",(data)=>{
+  performanceAccess = {...performanceAccess,...data};
+
+  // 🔥 FORCE SYNC
+  io.sockets.emit("performance access",performanceAccess);
+});
+
+  socket.on("chat message",(data)=>{
+    const now=Date.now();
+    if(userLastMessage[socket.id] && now-userLastMessage[socket.id]<800) return;
+
+    userLastMessage[socket.id]=now;
+    messages.push(data);
+
+// 🔥 MEMORY PROTECTION (IMPORTANT FOR 1000 USERS)
+if(messages.length > 150){
+  messages.splice(0, messages.length - 150);
+}
+    if(messages.length>150) messages.shift();
+
+    io.emit("chat message",data);
+  });
+
+  socket.on("typing",(name)=>{
+    typingUsers[socket.id]=name;
+    io.emit("typing users",Object.values(typingUsers));
+  });
+
+  socket.on("stop typing",()=>{
+    delete typingUsers[socket.id];
+    io.emit("typing users",Object.values(typingUsers));
+  });
+
+  socket.on("reaction",(emoji)=>{
+    const now=Date.now();
+    if(userLastReaction[socket.id] && now-userLastReaction[socket.id]<400) return;
+    userLastReaction[socket.id]=now;
+    io.emit("reaction",emoji);
+  });
+
+  socket.on("spotlight singer",(n)=>io.emit("spotlight singer",n));
+  socket.on("spotlight timed",(d)=>io.emit("spotlight timed",d));
+  socket.on("clear spotlight",()=>io.emit("clear spotlight"));
+  socket.on("pin message",(m)=>{if(m) io.emit("pin message",m);});
+// 🔥 FIX: CLEAR CHAT
+socket.on("clear chat",()=>{
+  messages = [];
+  io.emit("clear chat");
+});
+  socket.on("clear pin",()=>io.emit("clear pin"));
+// 🔥 FIX: FORWARD OVERLAY POSITION CONTROLS
+socket.on("overlay layout",(layout)=>{
+// 🔥 FORCE IMMEDIATE FLUSH (REALTIME SYNC FIX)
+socket.broadcast.emit("overlay layout", layout);
+  io.emit("overlay layout", layout);
+});
+  socket.on("settings update",(s)=>{
+  overlaySettings={...overlaySettings,...s};
+
+  // 🔥 FORCE SEND TO ALL CLIENTS RELIABLY
+  io.sockets.emit("settings update",overlaySettings);
+});
+
+  socket.on("disconnect",()=>{
+    delete typingUsers[socket.id];
+    delete userLastMessage[socket.id];
+    delete userLastReaction[socket.id];
+    io.emit("typing users",Object.values(typingUsers));
+  });
+
+});
+
+/* START */
+server.listen(process.env.PORT||3000,()=>{
+  console.log("🎤 Server running");
+});

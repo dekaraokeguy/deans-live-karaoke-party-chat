@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Karaoke Overlay</title>
+
+<script src="/socket.io/socket.io.js"></script>
+
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  font-family:Arial;
+  background:transparent;
+}
+
+/* SPLASH */
+#splash{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:#000;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+
+#splash img{
+  width:300px;
+  animation:flyIn 1.5s ease-out forwards;
+}
+
+@keyframes flyIn{
+  0%{transform:scale(0.2) translateY(200px); opacity:0;}
+  60%{transform:scale(1.1); opacity:1;}
+  100%{transform:scale(1);}
+}
+
+#chat{
+  position:absolute;
+  bottom:20px;
+  left:20px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+
+  max-height:90vh;
+
+  overflow-y:auto;   /* ✅ allow vertical scroll */
+  overflow-x:hidden;
+
+  padding-right:6px; /* ✅ prevents clipping edge */
+}
+
+.msgWrap{
+  display:flex;
+  align-items:flex-end;
+  gap:8px;
+}
+
+.overlayAvatar{
+  border-radius:50%;
+  object-fit:cover;
+}
+
+.message{
+  padding:10px 14px;
+  color:#fff;
+  max-width:400px;
+  word-wrap:break-word;
+
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+.message{
+  position:relative;
+  z-index:2;
+}
+.message img{
+  display:block;
+  margin-top:6px;
+  border-radius:10px;
+
+  max-width:100%;
+  height:auto;
+
+  max-height:300px;   /* ✅ prevent oversized crop */
+  object-fit:contain; /* ✅ ALWAYS show full image */
+}
+
+.bigEmoji{
+  font-size:120px;
+  text-align:center;
+  pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<div id="splash">
+  <img src="/logo.png">
+</div>
+
+<div id="chat"></div>
+
+<script>
+window.addEventListener("DOMContentLoaded", () => {
+
+  const imgViewer = document.getElementById("imgViewer");
+  const imgViewerImg = document.getElementById("imgViewerImg");
+
+  if(!imgViewer || !imgViewerImg) return;
+
+  // OPEN
+  document.addEventListener("click", function(e){
+    if(e.target.tagName === "IMG" && e.target.classList.contains("msgImg")){
+      imgViewer.style.display = "flex";
+      imgViewerImg.src = e.target.src;
+    }
+  });
+
+  // CLOSE
+  imgViewer.addEventListener("click", ()=>{
+    imgViewer.style.display = "none";
+    imgViewerImg.src = "";
+  });
+
+});
+const socket = io(window.location.origin,{
+  transports:["websocket","polling"]
+});
+
+// ✅ CORRECT PLACE (OUTSIDE)
+socket.on("connect",()=>{
+  socket.emit("request settings");
+});
+
+const chat = document.getElementById("chat");
+const splash = document.getElementById("splash");
+
+setTimeout(()=>{ splash.style.display="none"; },2000);
+
+let settings = {
+  fontSize:18,
+  bubbleRadius:20,
+  width:35,
+  opacity:0.75,
+  imageSize:180,
+  overlayAvatarSize:40,
+  fontColor:"#ffffff"
+};
+
+const userColors = {};
+const colorClasses = [
+  "linear-gradient(135deg,#ff416c,#ff4b2b)",   // red
+  "linear-gradient(135deg,#ff9a00,#ff6a00)",   // orange
+  "linear-gradient(135deg,#f7971e,#ffd200)",   // yellow
+  "linear-gradient(135deg,#00c6ff,#0072ff)",   // blue
+  "linear-gradient(135deg,#00f260,#0575e6)",   // green-blue
+  "linear-gradient(135deg,#43e97b,#38f9d7)",   // green
+  "linear-gradient(135deg,#fa709a,#fee140)",   // pink-yellow
+  "linear-gradient(135deg,#30cfd0,#330867)"    // teal-purple
+];
+
+function formatMessage(msg){
+  if(!msg) return "";
+
+  const onlyEmoji = /^[\p{Emoji}\s]+$/u.test(msg.trim());
+
+  if(onlyEmoji){
+    const count = [...msg.trim()].length;
+
+    if(count === 1){
+      return `<div class="bigEmoji">${msg}</div>`;
+    }
+
+    return msg;
+  }
+
+  return msg.replace(/\n/g,"<br>");
+}
+
+function applyStyles(el){
+  el.style.fontSize = (settings.overlayFontSize || settings.fontSize) + "px";
+  el.style.borderRadius = settings.bubbleRadius + "px";
+  // REMOVE opacity from bubbles on overlay
+el.style.opacity = 1;
+  el.style.color = settings.fontColor || "#ffffff";
+}
+
+function addMessage(d){
+
+  function hashCode(str){
+  let hash=0;
+  for(let i=0;i<str.length;i++){
+    hash=str.charCodeAt(i)+((hash<<5)-hash);
+  }
+  return hash;
+}
+
+if(!userColors[d.name]){
+  const index = Math.abs(hashCode(d.name)) % colorClasses.length;
+  userColors[d.name] = colorClasses[index];
+}
+
+  const wrap = document.createElement("div");
+  wrap.className = "msgWrap";
+
+  const bubble = document.createElement("div");
+  bubble.className = "message";
+
+  bubble.style.background = d.color || userColors[d.name];
+  applyStyles(bubble);
+
+  bubble.innerHTML =
+    `<strong>${d.name}</strong><br>` +
+    formatMessage(d.message) +
+    (d.image ? `<img src="${d.image}" class="msgImg" style="max-width:${(settings.overlayImageSize || settings.imageSize)}px;">` : "");
+
+  wrap.appendChild(bubble);
+chat.appendChild(wrap);
+// 🔥 EXTRA FORCE SCROLL (MATCH CHAT FIX)
+setTimeout(()=>{
+  chat.scrollTop = chat.scrollHeight;
+}, 50);
+
+// 🔥 FIX: wait for image load before scroll
+const imgs = wrap.querySelectorAll("img");
+
+if(imgs.length){
+  let loaded = 0;
+
+  imgs.forEach(img=>{
+    if(img.complete){
+      loaded++;
+    } else {
+      img.onload = img.onerror = ()=>{
+        loaded++;
+        if(loaded === imgs.length){
+          chat.scrollTop = chat.scrollHeight;
+        }
+      };
+    }
+  });
+
+  if(loaded === imgs.length){
+    chat.scrollTop = chat.scrollHeight;
+  }
+
+} else {
+  chat.scrollTop = chat.scrollHeight;
+}
+
+  if(chat.children.length > 25){
+    chat.removeChild(chat.firstChild);
+  }
+}
+
+socket.on("chat message",addMessage);
+socket.on("message history",msgs=>msgs.forEach(addMessage));
+socket.on("clear chat",()=>{
+  chat.innerHTML = "";
+
+  // 🔥 FORCE FULL RESET
+  chat.scrollTop = 0;
+
+  // 🔥 CLEAR ANY RESIDUAL NODES (safety)
+  while(chat.firstChild){
+    chat.removeChild(chat.firstChild);
+  }
+});
+// ✅ BIG EMOJI REACTION POPUP
+socket.on("reaction",(emoji)=>{
+  const el = document.createElement("div");
+  el.className = "bigEmoji";
+  el.textContent = emoji;
+
+  el.style.position = "absolute";
+  el.style.top = "50%";
+  el.style.left = "50%";
+  el.style.transform = "translate(-50%, -50%)";
+  el.style.zIndex = "9999";
+
+  document.body.appendChild(el);
+
+  setTimeout(()=>el.remove(),1500);
+});
+/* 🔥 SPOTLIGHT SYSTEM (FIX) */
+let spotlightBox = document.createElement("div");
+spotlightBox.style.backdropFilter = "blur(10px)";
+spotlightBox.style.background = "rgba(0,0,0,0.5)";
+spotlightBox.style.padding = "10px 20px";
+spotlightBox.style.borderRadius = "12px";
+spotlightBox.style.boxShadow = "0 0 20px rgba(0,0,0,0.6)";
+spotlightBox.style.textShadow = "0 0 10px #000, 0 0 20px #000";
+spotlightBox.style.position = "absolute";
+spotlightBox.style.top = "50px";
+spotlightBox.style.left = "50px";
+spotlightBox.style.fontSize = "40px";
+spotlightBox.style.fontWeight = "bold";
+spotlightBox.style.color = settings.spotlightColor || "#ffffff";
+spotlightBox.style.display = "none";
+document.body.appendChild(spotlightBox);
+
+socket.on("spotlight singer",(name)=>{
+  if(!name) return;
+  spotlightBox.innerText = "🎤 " + name;
+  spotlightBox.style.display = "block";
+});socket.on("spotlight singer",(name)=>{
+  if(!name) return;
+  spotlightBox.innerText = "🎤 " + name;
+
+  // 🔥 FORCE SHOW
+  spotlightBox.style.display = "block";
+  spotlightBox.style.opacity = "1";
+  spotlightBox.style.visibility = "visible";
+});
+
+let spotlightTimer = null;
+
+socket.on("spotlight timed",(data)=>{
+  if(!data || !data.name) return;
+
+  spotlightBox.innerText = "🎤 " + data.name;
+  spotlightBox.style.display = "block";
+spotlightBox.style.opacity = "1";
+spotlightBox.style.visibility = "visible";
+
+  // 🔥 CLEAR OLD TIMER (CRITICAL FIX)
+  if(spotlightTimer){
+    clearTimeout(spotlightTimer);
+  }
+
+  spotlightTimer = setTimeout(()=>{
+    spotlightBox.style.display = "none";
+  }, (Number(data.time) || 10) * 1000);
+});
+
+socket.on("clear spotlight",()=>{
+  spotlightBox.style.display = "none";
+});
+/* 🔥 PIN MESSAGE SYSTEM (FIX) */
+let pinBox = document.createElement("div");
+pinBox.style.backdropFilter = "blur(10px)";
+pinBox.style.background = "rgba(0,0,0,0.5)";
+pinBox.style.padding = "8px 16px";
+pinBox.style.borderRadius = "10px";
+pinBox.style.boxShadow = "0 0 15px rgba(0,0,0,0.6)";
+pinBox.style.textShadow = "0 0 10px #000";
+pinBox.style.position = "absolute";
+pinBox.style.bottom = "120px";
+pinBox.style.left = "50px";
+pinBox.style.fontSize = "24px";
+pinBox.style.fontWeight = "bold";
+pinBox.style.color = settings.pinColor || "#ffffff";
+pinBox.style.display = "none";
+document.body.appendChild(pinBox);
+
+socket.on("pin message",(msg)=>{
+  if(!msg) return;
+
+  pinBox.innerText = "📌 " + msg;
+
+  // 🔥 FORCE VISIBILITY FIX
+  pinBox.style.display = "block";
+  pinBox.style.opacity = "1";
+  pinBox.style.visibility = "visible";
+});
+
+socket.on("clear pin",()=>{
+  pinBox.style.display = "none";
+});
+/* 🔥 POSITION CONTROL FIX */
+socket.on("overlay layout",(layout)=>{
+// 🔥 FORCE REFLOW (CRITICAL FOR OBS)
+spotlightBox.style.transition = "none";
+pinBox.style.transition = "none";
+  if(!layout) return;
+// 🔥 FORCE RENDER UPDATE
+spotlightBox.offsetHeight;
+pinBox.offsetHeight;
+
+  if(layout.spotlightX !== undefined) spotlightBox.style.left = layout.spotlightX + "px";
+if(layout.spotlightY !== undefined) spotlightBox.style.top = layout.spotlightY + "px";
+
+if(layout.pinX !== undefined) pinBox.style.left = layout.pinX + "px";
+if(layout.pinY !== undefined) pinBox.style.top = layout.pinY + "px";
+});
+socket.on("settings update", s => {
+chat.style.width = s.width + "%";
+chat.style.maxWidth = s.width + "%";
+pinBox.style.color = s.pinColor || "#ffffff";
+spotlightBox.style.color = s.spotlightColor || "#ffffff";
+/* 🔥 UPDATE SPOTLIGHT + PIN LIVE */
+spotlightBox.style.color = s.spotlightColor || "#ffffff";
+pinBox.style.color = s.pinColor || "#ffffff";
+spotlightBox.style.background = s.spotlightBg || "rgba(0,0,0,0.5)";
+pinBox.style.background = s.pinBg || "rgba(0,0,0,0.5)";
+// ✅ APPLY FULL OVERLAY OPACITY
+document.body.style.opacity = s.overlayOpacity || 0.75;
+  settings = s;
+
+  // ✅ container width LIVE
+  chat.style.width = settings.width + "%";
+  chat.style.maxWidth = settings.width + "%";
+
+  // ✅ UPDATE ALL EXISTING MESSAGES FULLY
+  document.querySelectorAll(".message").forEach(el => {
+    applyStyles(el);
+el.style.fontSize = (s.overlayFontSize || s.fontSize) + "px";
+
+    // ✅ FIX IMAGE SIZE LIVE
+    const img = el.querySelector("img");
+    if (img) {
+      img.style.maxWidth = (settings.overlayImageSize || settings.imageSize) + "px";
+    }
+  });
+});
+</script>
+<div id="imgViewer" style="
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.9);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:99999;
+">
+  <img id="imgViewerImg" style="
+  max-width:95%;
+  max-height:95%;
+  border-radius:12px;
+  ">
+</div>
+</body>
+</html>
